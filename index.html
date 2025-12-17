@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prot Xis - Redes de Proteção</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            font-size: 1.3em;
+            font-weight: 300;
+            color: #ecf0f1;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.7), rgba(44, 62, 80, 0.7)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23ecf0f1" width="1200" height="600"/><rect x="100" y="100" width="400" height="400" fill="none" stroke="%232c3e50" stroke-width="8"/><rect x="700" y="100" width="400" height="400" fill="none" stroke="%232c3e50" stroke-width="8"/><circle cx="300" cy="300" r="150" fill="none" stroke="%23e74c3c" stroke-width="3" opacity="0.5"/><circle cx="900" cy="300" r="150" fill="none" stroke="%233498db" stroke-width="3" opacity="0.5"/></svg>');
+            background-size: cover;
+            background-position: center;
+            padding: 80px 0;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h2 {
+            font-size: 2.2em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* About Section */
+        .about {
+            background-color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .about h2 {
+            font-size: 2em;
+            margin-bottom: 30px;
+            color: #2c3e50;
+        }
+
+        .about p {
+            font-size: 1.1em;
+            line-height: 1.8;
+            max-width: 700px;
+            margin: 0 auto;
+            color: #555;
+        }
+
+        /* Services Section */
+        .services {
+            background-color: #f8f9fa;
+            padding: 60px 0;
+        }
+
+        .services h2 {
+            font-size: 2em;
+            margin-bottom: 50px;
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-left: 5px solid #3498db;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .service-card h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .service-card p {
+            color: #666;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        /* Advantages Section */
+        .advantages {
+            background-color: white;
+            padding: 60px 0;
+        }
+
+        .advantages h2 {
+            font-size: 2em;
+            margin-bottom: 50px;
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .advantage-item {
+            background: linear-gradient(135deg, #ecf0f1 0%, #ffffff 100%);
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #3498db;
+            transition: all 0.3s ease;
+        }
+
+        .advantage-item:hover {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            border-color: #2980b9;
+        }
+
+        .advantage-item::before {
+            content: "✔";
+            display: block;
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            color: #27ae60;
+        }
+
+        .advantage-item:hover::before {
+            color: #2ecc71;
+        }
+
+        .advantage-item h3 {
+            margin-bottom: 10px;
+            font-size: 1.1em;
+            color: #2c3e50;
+        }
+
+        .advantage-item:hover h3 {
+            color: white;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .contact h2 {
+            font-size: 2em;
+            margin-bottom: 40px;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .contact-item {
+            background: rgba(255,255,255,0.1);
+            padding: 25px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .contact-item h3 {
+            margin-bottom: 15px;
+            font-size: 1.2em;
+            color: #3498db;
+        }
+
+        .contact-item p {
+            font-size: 1em;
+            line-height: 1.8;
+        }
+
+        .contact-item a {
+            color: #3498db;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-item a:hover {
+            color: #2ecc71;
+        }
+
+        .cta-button {
+            background: #27ae60;
+            color: white;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 20px;
+        }
+
+        .cta-button:hover {
+            background: #229954;
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(39, 174, 96, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            background: #1a252f;
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            font-size: 0.9em;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            header p {
+                font-size: 1.1em;
+            }
+
+            .hero h2 {
+                font-size: 1.8em;
+            }
+
+            .hero p {
+                font-size: 1em;
+            }
+
+            .about h2,
+            .services h2,
+            .advantages h2,
+            .contact h2 {
+                font-size: 1.6em;
+            }
+
+            .service-grid,
+            .advantages-grid,
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <h1>PROT XIS</h1>
+            <p>Redes de Proteção &amp; Telas Mosqueteiras</p>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Segurança para Janelas, Sacadas e sua Família</h2>
+            <p>Proteja seus entes queridos e seus pets com nossas soluções de proteção profissionais e discretas</p>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about">
+        <div class="container">
+            <h2>Quem Somos</h2>
+            <p>A Prot Xis é especializada na instalação de redes de proteção para janelas, sacadas e telas mosqueteiras, oferecendo segurança, qualidade e acabamento discreto. Com profissionalismo e atenção aos detalhes, garantimos a proteção de sua família com excelência.</p>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services">
+        <div class="container">
+            <h2>Nossos Serviços</h2>
+            <div class="service-grid">
+                <div class="service-card">
+                    <h3>🪟 Redes para Janelas</h3>
+                    <p>Proteção eficaz para janelas de apartamentos e casas, com instalação discreta e sem comprometer a estética.</p>
+                </div>
+                <div class="service-card">
+                    <h3>🏢 Redes para Sacadas</h3>
+                    <p>Solução completa para sacadas e varandas, garantindo segurança total para crianças e pets.</p>
+                </div>
+                <div class="service-card">
+                    <h3>🦟 Telas Mosqueteiras</h3>
+                    <p>Telas mosqueteiras sob medida que protegem contra insetos mantendo a ventilação natural.</p>
+                </div>
+                <div class="service-card">
+                    <h3>⚙️ Soluções Personalizadas</h3>
+                    <p>Projetos customizados para apartamentos e prédios, adaptados às suas necessidades específicas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advantages Section -->
+    <section class="advantages">
+        <div class="container">
+            <h2>Por Que Escolher a Prot Xis?</h2>
+            <div class="advantages-grid">
+                <div class="advantage-item">
+                    <h3>Proteção para Crianças e Pets</h3>
+                    <p>Segurança garantida para seus entes queridos de quatro patas ou duas pernas.</p>
+                </div>
+                <div class="advantage-item">
+                    <h3>Material Resistente e Durável</h3>
+                    <p>Utilizamos materiais de primeira qualidade que resistem ao tempo e às intempéries.</p>
+                </div>
+                <div class="advantage-item">
+                    <h3>Instalação Profissional</h3>
+                    <p>Nossa equipe é treinada e experiente para garantir uma instalação perfeita.</p>
+                </div>
+                <div class="advantage-item">
+                    <h3>Mantém Ventilação</h3>
+                    <p>Nossas redes permitem total circulação de ar e visibilidade sem obstáculos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact">
+        <div class="container">
+            <h2>Entre em Contato Conosco</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h3>📱 Telefone / WhatsApp</h3>
+                    <p><a href="tel:+5511952012091">(11) 95201-2091</a></p>
+                    <a href="https://wa.me/5511952012091" class="cta-button">Enviar WhatsApp</a>
+                </div>
+                <div class="contact-item">
+                    <h3>📸 Instagram</h3>
+                    <p><a href="https://instagram.com/protxis" target="_blank">@protxis</a></p>
+                    <a href="https://instagram.com/protxis" target="_blank" class="cta-button">Seguir</a>
+                </div>
+                <div class="contact-item">
+                    <h3>👤 Facebook</h3>
+                    <p><a href="https://facebook.com/prot.xis" target="_blank">facebook.com/prot.xis</a></p>
+                    <a href="https://facebook.com/prot.xis" target="_blank" class="cta-button">Acessar</a>
+                </div>
+            </div>
+            <p style="font-size: 1.1em; margin-top: 40px;"><strong>Atendimento com Leonardo</strong></p>
+            <p>Disponível via WhatsApp para orçamentos, dúvidas e consultas personalizadas.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Prot Xis - Redes de Proteção &amp; Telas Mosqueteiras. Todos os direitos reservados.</p>
+            <p>Segurança e qualidade em cada instalação.</p>
+        </div>
+    </footer>
+
+    <script>
+        function downloadPDF() {
+            const element = document.body;
+            const opt = {
+                margin: 10,
+                filename: 'Folder_ProtXis.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { orientation: 'portrait', unit: 'mm', format: 'a4' }
+            };
+            html2pdf().set(opt).from(element).save();
+        }
+
+        // Auto-trigger download on page load
+        window.addEventListener('load', function() {
+            setTimeout(downloadPDF, 500);
+        });
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</body>
+</html>
